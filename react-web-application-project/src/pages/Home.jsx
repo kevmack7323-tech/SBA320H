@@ -4,6 +4,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import TrendSummary from "../components/TrendSummary.jsx";
 import calculateTrends from "../utils/calculateTrends";
 import OpinionForm from "../components/OpinionForm.jsx";
+import "../App.css"
 
 export default function Home() {
 
