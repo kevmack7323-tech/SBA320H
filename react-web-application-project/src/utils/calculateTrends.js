@@ -8,7 +8,7 @@ export default function calculateTrends(forecastList){
 
      let tempTrend = '';
     if (last.main.temp > first.main.temp){
-        tempTrend = "warning";
+        tempTrend = "warming";
     } else if (last.main.temp < first.main.temp) {
         tempTrend = "cooling";
     } else {
@@ -17,7 +17,7 @@ export default function calculateTrends(forecastList){
 
     let humidityTrend = "";
     if (last.main.humidity > first.main.humidity){
-        humidityTend = "rising";
+        humidityTrend = "rising";
     } else if (last.main.humidity < first.main.humidity){
         humidityTrend = "falling";
     } else {
@@ -30,7 +30,7 @@ export default function calculateTrends(forecastList){
     } else if (last.wind.speed < first.main.temp){
         windTrend = "decreasing";
     } else {
-        eindTrend = "stable"
+        windTrend = "stable"
     }
 
     return {
