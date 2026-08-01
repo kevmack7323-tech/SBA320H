@@ -33,4 +33,10 @@ export default function calculateTrends(forecastList){
         eindTrend = "stable"
     }
 
+    return {
+        tempTrend,
+        humidityTrend,
+        windTrend
+    };
+
 }
