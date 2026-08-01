@@ -19,7 +19,7 @@ export default function OpinionForm() {
 
     return (
         <div className="opinion-section">
-            <h3>Is climate change affectiong your region?</h3>
+            <h3>Is climate change affecting your region?</h3>
             <div className="buttons">
                 <button onClick={() => setSubmitted(true)}>Yes</button>
                 <button onClick={() => setSubmitted(true)}>No</button>
