@@ -8,7 +8,7 @@ Before anyone can use the app, they have to pass the instructor gate.
 
 Approved names:
 
-Quin
+Quinn
 
 Jade
 
