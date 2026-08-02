@@ -1,21 +1,31 @@
-export async function fetchWeather(city, apiKey){
-    try{
-        const currentRes = await fetch(
-            `https://api.openweathermap.org/data/2.5/weather?q=${city}&APPID=${apiKey}`
-        );
+export async function fetchWeather(coords, apiKey) {
+  const { lat, lon } = coords;
 
-        const forecastRes = await fetch(
-             `https://api.openweathermap.org/data/2.5/forecast?q=${city}&APPID=${apiKey}`
-        );
+  const currentUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=imperial`;
+  const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=imperial`;
 
-        if(!currentRes.ok || !forecastRes.ok){
-            throw new Error("Location not found");
-        }
+  try {
+    const [currentRes, forecastRes] = await Promise.all([
+      fetch(currentUrl),
+      fetch(forecastUrl)
+    ]);
 
-        const current = await currentRes.json();
-        const forecast = await forecastRes.json();
+    const current = await currentRes.json();
+    const forecast = await forecastRes.json();
 
-        return{ current, forecast };
-    }catch(error){
-        console.log(error)
-    }};
+    if (current.cod !== 200) {
+      return { error: current.message };
+    }
+
+    if (forecast.cod !== "200") {
+      return { error: forecast.message };
+    }
+
+    return {
+      current,
+      forecast
+    };
+  } catch (err) {
+    return { error: "Network error" };
+  }
+}
