@@ -7,9 +7,11 @@
 }
 
 body {
-  background: #f5f7fa;
-  color: #222;
+ background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
   padding: 2rem;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 
@@ -50,13 +52,22 @@ h1 {
   background: #005fcc;
 }
 
-.trend-summary {
-  background: white;
+.opinion-section {
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  backdrop-filter: blur(10px);
   padding: 1.5rem;
   border-radius: 12px;
   max-width: 500px;
-  margin: 0 auto 2rem auto;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.trend-summary {
+  background: rgba(0,0,0,0.35);
+  color: white;
+  backdrop-filter: blur(10px);
 }
 
 .trend-summary h2 {
@@ -67,17 +78,6 @@ h1 {
 .trend-summary p {
   margin: 0.4rem 0;
   font-size: 1rem;
-}
-
- 
-.opinion-section {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 12px;
-  max-width: 500px;
-  margin: 0 auto;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  text-align: center;
 }
 
 .opinion-section h3 {
@@ -110,4 +110,51 @@ h1 {
   font-size: 1.2rem;
   margin-top: 2rem;
   font-weight: 600;
+}
+
+.dark-mode {
+  background: linear-gradient(180deg, #0f0f0f 0%, #1c1c1c 100%);
+  color: white;
+}
+
+.hourly-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 1rem;
+  padding: 1rem;
+  margin: 1.5rem auto;
+  max-width: 500px;
+  scrollbar-width: thin;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+.hour-card {
+  min-width: 120px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+  padding: 1rem;
+  border-radius: 16px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.hour-time {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.hour-temp {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.3rem 0;
+}
+
+.hour-desc {
+  font-size: 0.9rem;
+  opacity: 0.9;
 }

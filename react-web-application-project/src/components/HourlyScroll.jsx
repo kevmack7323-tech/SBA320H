@@ -1,39 +1,37 @@
 import { useRef, useEffect } from "react";
 
-export default function HourlyScroll({ hourly, sunset, onDarkmode }) {
-    const scrollRef = useRef(null);
+export default function HourlyScroll({ hourly, onDarkMode }) {
+  const scrolling = useRef(null);
 
-    useEffect(() => {
-        const scrolling = scrollRef.current;
+  useEffect(() => {
+    const scrollingElement = scrolling.current;
 
-        function handleScroll() {
-            if (!scrolling) return;
+    function handleScroll() {
+      if (!scrollingElement) return;
 
-            const scrollLeft = scrolling.scrollLeft;
-            const maxScroll = scrolling.scrollWidth - scrolling.clientWidth;
+      const scrollLeft = scrollingElement.scrollLeft;
+      const maxScroll = scrollingElement.scrollWidth - scrollingElement.clientWidth;
 
-            const threshold = maxScroll * 0.7;
+      if (scrollLeft > maxScroll * 0.3) {
+        onDarkMode(true);
+      } else {
+        onDarkMode(false);
+      }
+    }
 
-            if (scrollLeft >= threshold) {
-                onDarkmode(true);
-            } else {
-                onDarkmode(false);
-            }
-        }
+    scrollingElement.addEventListener("scroll", handleScroll);
+    return () => scrollingElement.removeEventListener("scroll", handleScroll);
+  }, [onDarkMode]);
 
-        scrolling.addEventListener("scroll", handleScroll);
-        return () => scrolling.removeEventListener("scroll", handleScroll);
-    }, [sunset, onDarkmode]);
-
-    return (
-        <div className="hourly-scroll" ref={scrollRef}>
-            {hourly.map((h, index) => (
-                <div key={index} className="hour-card">
-                    <p>{h.time}</p>
-                    <p>{Math.round(h.temp)}°</p>
-                    <p>{h.desc}</p>
-                </div>
-            ))}
+  return (
+    <div className="hourly-scroll" ref={scrolling}>
+      {hourly.map((h, index) => (
+        <div key={index} className="hour-card">
+          <p className="hour-time">{h.time}</p>
+          <p className="hour-temp">{Math.round(h.temp)}°</p>
+          <p className="hour-desc">{h.desc}</p>
         </div>
-    );
+      ))}
+    </div>
+  );
 }
