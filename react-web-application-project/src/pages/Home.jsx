@@ -6,9 +6,11 @@ import calculateTrends from "../utils/calculateTrends";
 import OpinionForm from "../components/OpinionForm.jsx";
 import HourlyScroll from "../components/HourlyScroll.jsx";
 import "../App.css";
+import InstructorGate from "../components/InstructorGate.jsx";
 
 export default function Home() {
 
+  const [authorized, setAuthorized] = useState(null);
   const [weather, setWeather] = useState(null);
   const [trends, setTrends] = useState(null);
   const [hourly, setHourly] = useState([]);
@@ -64,6 +66,10 @@ export default function Home() {
 
     const sunsetTime = data.current.sys.sunset * 1000;
     setSunset(sunsetTime);
+  }
+
+  if(!authorized){
+    return <InstructorGate onAuthorize={() => setAuthorized(true)}/>;
   }
 
   return (
